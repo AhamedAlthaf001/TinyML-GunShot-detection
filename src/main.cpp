@@ -235,7 +235,7 @@ void setup()
   lcd.begin(16, 2);
 
    // Print a Welcome message to the LCD.
-  lcd.print("TINYML SPEECH");
+  lcd.print(" GUNSHOT DETECT");
 
   // Print summary of inferencing settings (from model_metadata.h)
   ei_printf("Inferencing settings:\n");
