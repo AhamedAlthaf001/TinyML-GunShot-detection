@@ -1,29 +1,38 @@
-# README #
+# Gunshot Detection System (TinyML)
 
-This README would normally document whatever steps are necessary to get your application up and running.
+A TinyML-based gunshot detection system running on the ESP32. This project uses a machine learning model trained on **Edge Impulse** to recognize the sound of gunshots in real-time.
 
-### What is this repository for? ###
+## Features
+*   **Real-time Inference**: Runs entirely on the ESP32 edge device.
+*   **TinyML**: Optimized for low latency and low power consumption.
+*   **Edge Impulse Integration**: Model trained and exported using Edge Impulse.
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+## Hardware Requirements
+*   **ESP32 Development Board** (e.g., ESP32-WROOM-32)
+*   **Microphone Module**: INMP441 (I2S) or similar.
 
-### How do I get set up? ###
+## Software Requirements
+*   **PlatformIO**: Used for building and uploading the code.
+*   **Edge Impulse SDK**: Included in the `lib` folder (exported C++ library).
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+## How it Works
+1.  **Data Collection**: Audio samples of gunshots and background noise were collected.
+2.  **Training**: A neural network was trained on Edge Impulse to classify audio clips.
+3.  **Deployment**: The trained model was converted to a C++ library and deployed to the ESP32.
+4.  **Inference**: The ESP32 continuously listens to audio input and runs the model to detect gunshots.
 
-### Contribution guidelines ###
+## Setup & Build
+1.  Clone this repository.
+2.  Open the project in **VS Code** with the **PlatformIO** extension.
+3.  Connect your ESP32 board.
+4.  Build and Upload the firmware.
+    ```bash
+    pio run --target upload
+    ```
+5.  Open the Serial Monitor to see detection results.
+    ```bash
+    pio device monitor
+    ```
 
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+## License
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
